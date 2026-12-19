@@ -16,6 +16,18 @@ journey_legit_traffic() {
   local amp='{"path_file":"MK/QT-260832 Clean Dust Line SAN1-24A401 & Replace Gasket SAN1-22R201_IRPC.xlsx","file_path_real":"MK/QT-260832 Clean Dust Line SAN1-24A401 & Replace Gasket SAN1-22R201_IRPC.xlsx"}'
   check "filename 'A & Replace B' on listed fields (932235)" 200 "$(http -H 'Content-Type: application/json' -d "$amp" http://localhost:8080/api/v2/activity)"
   check "  control: same text on unlisted fields is still blocked (932235 exclusion is field-scoped)" 403 "$(http -H 'Content-Type: application/json' -d '{"note_a":"x & Replace y","note_b":"x & Replace y"}' http://localhost:8080/api/v2/activity)"
+  # PV-2026-10-39: dotted Java package name trips 944130 once per matched field, so two fields = 10 (>7).
+  local jv='{"path_file":"DMAP/OVP/OVP/plugins/org.apache.commons.discovery_0.2.0.v200806030120/","file_name":"org.apache.commons.discovery_0.2.0.v200806030120"}'
+  check "mkcol Java library folder on listed fields (944130)" 200 "$(http -H 'Content-Type: application/json' -d "$jv" http://localhost:8080/api/v2/activity)"
+  check "  control: same text on unlisted fields is still blocked (944130 exclusion is field-scoped)" 403 "$(http -H 'Content-Type: application/json' -d '{"note_a":"org.apache.commons.discovery","note_b":"org.apache.commons.discovery"}' http://localhost:8080/api/v2/activity)"
+  # PV-2026-10-39: mapdrive/data body carries a Java-style name; 944130 also scans REQUEST_BODY.
+  local mp='{"path":"DMAP/OVP/plugins/org.apache.commons.discovery_0.2.0/","file_name":"org.apache.commons.discovery_0.2.0"}'
+  check "mapdrive/data body with Java-style folder name (944130 on REQUEST_BODY)" 200 "$(http -H 'Content-Type: application/json' -d "$mp" http://localhost:8080/onebox-dedicate/api/v1/mapdrive/data)"
+  check "  control: same body on another endpoint is blocked (REQUEST_BODY exclusion is scoped)" 403 "$(http -H 'Content-Type: application/json' -d "$mp" http://localhost:8080/api/v2/other)"
+  # PV-2026-10-39: folder names that read as shell code (932160), on listed fields only.
+  local sh='{"file_info":{"full_path":"it/intranet backup/xampp/cgi-bin/printenv /bin/bash"},"path_file":"it/intranet backup/xampp/cgi-bin/printenv /bin/bash"}'
+  check "folder name 'xampp/cgi-bin/printenv /bin/bash' on listed fields (932160)" 200 "$(http -H 'Content-Type: application/json' -d "$sh" http://localhost:8080/api/v2/events)"
+  check "  control: same text on unlisted fields is still blocked (932160 exclusion is field-scoped)" 403 "$(http -H 'Content-Type: application/json' -d '{"note_a":"xampp/cgi-bin/printenv /bin/bash","note_b":"xampp/cgi-bin/printenv /bin/bash"}' http://localhost:8080/api/v2/events)"
   check "centrifugo data.array_1.file_path_real (932370)" 200 "$(http -H 'Content-Type: application/json' -d '{"data":[{"file_path_real":"x"},{"file_path_real":"a/Estimate&Control/b"}]}' http://localhost:8080/onebox-centrifugo/api/publish)"
   # Trips 942100 + 942160 (5+5): only 942100 is excluded on this field, so it
   # scores 5 (< threshold 7) here and 10 elsewhere -- proves the exclusion is scoped.

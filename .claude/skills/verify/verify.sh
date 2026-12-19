@@ -17,7 +17,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../../.." && pwd)"
-PATCH="$REPO/install-modsec-patch.sh"
+PATCH="${PATCH:-$REPO/install-modsec-patch.sh}"  # override to prove a test fails on an older script
 IMAGE="onebox-verify:latest"
 LABEL="onebox.verify.run"
 STATE="$HERE/state/results.json"
