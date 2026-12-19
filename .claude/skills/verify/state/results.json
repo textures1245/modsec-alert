@@ -1,26 +1,26 @@
 {
   "audit-edges": {
-    "at": "2026-12-19T06:55:06Z",
+    "at": "2026-12-19T10:13:56Z",
     "checks": "12",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/audit-edges.log",
+    "evidence": ".claude/skills/verify/evidence/20261219-171254/audit-edges.log",
     "fingerprint": "8f232b2fb13c",
-    "head_commit": "bd3fb4e",
+    "head_commit": "9c52361",
     "result": "PASS"
   },
   "body-guard": {
-    "at": "2026-12-19T06:56:09Z",
+    "at": "2026-12-19T10:14:33Z",
     "checks": "30",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/body-guard.log",
-    "fingerprint": "4a2081643fa0",
-    "head_commit": "bd3fb4e",
+    "evidence": ".claude/skills/verify/evidence/20261219-171254/body-guard.log",
+    "fingerprint": "767593f2bce5",
+    "head_commit": "9c52361",
     "result": "PASS"
   },
   "bypasses": {
-    "at": "2026-12-19T06:53:41Z",
+    "at": "2026-12-19T10:13:08Z",
     "checks": "7",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/bypasses.log",
-    "fingerprint": "148db561c91d",
-    "head_commit": "bd3fb4e",
+    "evidence": ".claude/skills/verify/evidence/20261219-171254/bypasses.log",
+    "fingerprint": "254085a8b7e6",
+    "head_commit": "9c52361",
     "result": "PASS"
   },
   "dbg": {
@@ -32,35 +32,35 @@
     "result": "PASS"
   },
   "install-coverage": {
-    "at": "2026-12-19T06:53:24Z",
+    "at": "2026-12-19T10:17:01Z",
     "checks": "14",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/install-coverage.log",
-    "fingerprint": "28457dd61cea",
-    "head_commit": "bd3fb4e",
+    "evidence": ".claude/skills/verify/evidence/20261219-171653/install-coverage.log",
+    "fingerprint": "94bdf04cd10a",
+    "head_commit": "9c52361",
     "result": "PASS"
   },
   "legit-traffic": {
-    "at": "2026-12-19T06:53:59Z",
-    "checks": "21",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/legit-traffic.log",
-    "fingerprint": "3d5c5048bb6b",
-    "head_commit": "bd3fb4e",
+    "at": "2026-12-19T10:17:09Z",
+    "checks": "24",
+    "evidence": ".claude/skills/verify/evidence/20261219-171653/legit-traffic.log",
+    "fingerprint": "644a7cd92d20",
+    "head_commit": "9c52361",
     "result": "FAIL"
   },
   "lifecycle": {
-    "at": "2026-12-19T06:54:42Z",
+    "at": "2026-12-19T10:13:45Z",
     "checks": "22",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/lifecycle.log",
+    "evidence": ".claude/skills/verify/evidence/20261219-171254/lifecycle.log",
     "fingerprint": "8b8561f55f4b",
-    "head_commit": "bd3fb4e",
+    "head_commit": "9c52361",
     "result": "PASS"
   },
   "notify": {
-    "at": "2026-12-19T06:57:14Z",
+    "at": "2026-12-19T10:15:08Z",
     "checks": "25",
-    "evidence": ".claude/skills/verify/evidence/20261219-135303/notify.log",
+    "evidence": ".claude/skills/verify/evidence/20261219-171254/notify.log",
     "fingerprint": "31beb091dc54",
-    "head_commit": "bd3fb4e",
+    "head_commit": "9c52361",
     "result": "PASS"
   }
 }

@@ -59,6 +59,17 @@ Typical FP shape: Thai or business filenames/paths in `json.path`,
   repro body must score >= 10: use two matched fields.
 - Prove the check bites: remove your change, `verify.sh run legit-traffic`
   must FAIL, restore, then `verify.sh run --all` must PASS.
+- **944xxx / body rules:** check where the rule matched. If the alert data
+  starts with the raw JSON (`{"activity":...`) or `REQUEST_B...`, the hit is on
+  `REQUEST_BODY`, which a `FIELDS` exclusion cannot reach. Add an `ENDPOINTS`
+  entry `"prefix|ruleRemoveTargetById=ID;REQUEST_BODY"` as well (PV-2026-10-39:
+  FIELDS alone still returned 403 in the sandbox).
+- Red first: prove the new test fails on the previous script with
+  `PATCH=<old script> verify.sh run legit-traffic` (get it with
+  `git show HEAD:install-modsec-patch.sh`), then passes on the new one. Ship
+  only rules with a reproducing replay; list the others as "not patched".
+- Write `blueprints/PV-xxxx.md`: alert -> rule/field -> change -> replay test ->
+  red/green result, the not-patched list, and the rollout steps.
 - `bash -n` the script. Do not commit unless asked.
 
 ## Step 3 — hand off, never deploy

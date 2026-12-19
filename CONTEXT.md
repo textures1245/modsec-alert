@@ -44,3 +44,9 @@ Only FULL and N/A pass.
 **Audit** — A read-only report of a box's Loaded config: its Coverage of the latest Patch, every Legacy exclusion with its Risk tag, Orphan files, and Drift.
 
 _Avoid_: "whitelist" for exclusions (it also means the IP/path whitelist script, which is a different thing).
+
+**Blueprint** — The per-Patch record `blueprints/PV-xxxx.md`: each alert, the rule and target it hit, the change, the replay test, and its red (previous Patch) and green (this Patch) result, plus what was deliberately not patched. Written with every Patch.
+
+**Replay test** — A request that reproduced a real alert, sent to the docker sandbox. A rule is only added to a Patch when its replay test fails on the previous Patch and passes on the new one, and a scoped control still gets 403.
+
+**Body hit** — A rule match on `REQUEST_BODY` (the raw JSON) rather than on a field in `ARGS`. A (rule, field) exclusion cannot cover it; it needs an Endpoint exclusion targeting `REQUEST_BODY`.

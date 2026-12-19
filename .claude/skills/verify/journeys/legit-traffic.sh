@@ -28,6 +28,36 @@ journey_legit_traffic() {
   local sh='{"file_info":{"full_path":"it/intranet backup/xampp/cgi-bin/printenv /bin/bash"},"path_file":"it/intranet backup/xampp/cgi-bin/printenv /bin/bash"}'
   check "folder name 'xampp/cgi-bin/printenv /bin/bash' on listed fields (932160)" 200 "$(http -H 'Content-Type: application/json' -d "$sh" http://localhost:8080/api/v2/events)"
   check "  control: same text on unlisted fields is still blocked (932160 exclusion is field-scoped)" 403 "$(http -H 'Content-Type: application/json' -d '{"note_a":"xampp/cgi-bin/printenv /bin/bash","note_b":"xampp/cgi-bin/printenv /bin/bash"}' http://localhost:8080/api/v2/events)"
+  # PV-2026-10-40: rclone/WebDAV sync of a bundled JRE: PUT of .xml files is parsed into XML:/*
+  # (a FIELDS exclusion on ARGS cannot reach it). Bodies copied from alerts 179767482579.496333 / 179767391725.986267.
+  local x1='<?xml version="1.0" encoding="UTF-8" ?>
+<registration_data version="1.0">
+   <environment>
+      <hostname>user</hostname>
+      <hostId></hostId>
+      <osName>Windows 8</osName>
+      <osVersion>6.2</osVersion>
+      <osArchitecture>x86</osArchitecture>
+      <systemModel>X455LJ</systemModel>
+      <systemManufacturer>ASUSTeK COMPUTER INC.</systemManufacturer>
+      <cpuManufacturer>GenuineIntel</cpuManufacturer>
+      <serialNumber></serialNumber>
+   </environment>
+   <registry urn="urn:st:a" version="1.0">
+      <service_tag>
+         <product_name>Java SE 8 Update 45</product_name>
+         <product_vendor>Oracle Corporation</product_vendor>
+         <platform_arch>x86</platform_arch>
+         <container>global</container>
+         <source>Java SE 8 Update 45</source>
+         <installer_uid>-1</installer_uid>
+      </service_tag>
+   </registry>
+</registration_data>'
+  local x2='<?xml version="1.0" encoding="UTF-8"?><module name="org.netbeans.modules.options.api"><description>Major release version of module changed from 0 to 1 to signal stability; update your dependencies</description></module>'
+  check "business-drive PUT servicetag/registration.xml (930120+932235 on XML:/*; not red on sandbox CRS 4.31, guard only)" 200 "$(http -X PUT -H 'Content-Type: text/xml' -d "$x1" http://localhost:8080/business-drive/719031688850183/business/DMAP/OVP/jre/lib/servicetag/registration.xml)"
+  check "business-drive PUT ModuleAutoDeps xml (932370+942350 on XML:/*)" 200 "$(http -X PUT -H 'Content-Type: text/xml' -d "$x2" http://localhost:8080/business-drive/719031688850183/business/DMAP/OVP/jre/lib/visualvm/platform/config/ModuleAutoDeps/a.xml)"
+  check "  control: same XML on another endpoint is blocked (XML:/* exclusion is scoped)" 403 "$(http -X PUT -H 'Content-Type: text/xml' -d "$x2" http://localhost:8080/api/v2/other)"
   check "centrifugo data.array_1.file_path_real (932370)" 200 "$(http -H 'Content-Type: application/json' -d '{"data":[{"file_path_real":"x"},{"file_path_real":"a/Estimate&Control/b"}]}' http://localhost:8080/onebox-centrifugo/api/publish)"
   # Trips 942100 + 942160 (5+5): only 942100 is excluded on this field, so it
   # scores 5 (< threshold 7) here and 10 elsewhere -- proves the exclusion is scoped.

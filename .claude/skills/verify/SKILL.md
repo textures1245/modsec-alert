@@ -24,6 +24,11 @@ Everything goes through one helper, run from anywhere:
 
 Paths below are relative to the `fail2ban/` repo root.
 
+`PATCH=/path/to/old.sh verify.sh run legit-traffic` runs the journeys against a
+different copy of the script (red-first proofs). The image keeps nginx's pid in
+`/run/nginx` because Docker Desktop's `fs.protected_regular` stops root writing
+`/tmp/nginx.pid`. Alert audit lines go to the box's stdout (`docker logs`).
+
 ## Which journeys to run (keep it cheap)
 
 Each journey is fingerprinted from the parts of `install-modsec-patch.sh` it
